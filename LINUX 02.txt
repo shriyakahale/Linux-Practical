@@ -1,0 +1,136 @@
+LINUX 01
+
+root@ubuntu:~$ pwd
+/root
+root@ubuntu:~$ whoami
+root
+root@ubuntu:~$ date
+Fri Dec 18 00:28:41 UTC 2026
+root@ubuntu:~$ uname -a
+Linux ubuntu 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+root@ubuntu:~$ ls
+NSECIT401P  filesystem
+root@ubuntu:~$ ls -la 
+total 36
+drwx------  5 root root 4096 Dec 18 00:25 .
+drwxr-xr-x 22 root root 4096 Dec  5 13:19 ..
+-rw-r--r--  1 root root 3234 Dec  5 13:19 .bashrc
+-rw-r--r--  1 root root  161 Apr 22  2024 .profile
+drwx------  2 root root 4096 Dec  5 13:17 .ssh
+drwxr-xr-x  7 root root 4096 Dec 18 00:23 .theia
+-rw-r--r--  1 root root  109 Dec  5 13:19 .vimrc
+-rw-r--r--  1 root root  165 Dec  5 13:19 .wget-hsts
+drwx------  3 root root 4096 Dec 18 00:25 NSECIT401P
+lrwxrwxrwx  1 root root    1 Dec  5 13:19 filesystem -> /
+root@ubuntu:~$ cd ~
+root@ubuntu:~$ mkdir -p ~/NSECIT401P/Practical01
+root@ubuntu:~$ cd ~/NSECIT401P/Practical01
+root@ubuntu:~/NSECIT401P/Practical01$ touch introduction.txt
+root@ubuntu:~/NSECIT401P/Practical01$ echo "Linuc shell scripting laboratory" > introduction.txt
+root@ubuntu:~/NSECIT401P/Practical01$ cat introduction.txt
+Linuc shell scripting laboratory
+root@ubuntu:~/NSECIT401P/Practical01$ cp introduction.txt introduction_backup.txt
+root@ubuntu:~/NSECIT401P/Practical01$ mv introduction_backup.txt copy_of_introduction.txt
+root@ubuntu:~/NSECIT401P/Practical01$ ls -l
+total 8
+-rw------- 1 root root 33 Dec 18 00:31 copy_of_introduction.txt
+-rw------- 1 root root 33 Dec 18 00:30 introduction.txt
+root@ubuntu:~/NSECIT401P/Practical01$ rm copy_of_introduction.txt
+root@ubuntu:~/NSECIT401P/Practical01$ cd ..
+root@ubuntu:~/NSECIT401P$ 
+
+
+LINUX 02
+
+Shriya@Shriya:~$ mkdir -p ~/NSECIT401P/Practical02
+Shriya@Shriya:~$ cd ~/NSECIT401P/Practical02
+Shriya@Shriya:~/NSECIT401P/Practical02$ echo "Permission practice file" > sample.txt
+Shriya@Shriya:~/NSECIT401P/Practical02$ ls -l sample.txt
+-rw-r--r-- 1 Shriya Shriya 25 Dec 19 14:41 sample.txt
+Shriya@Shriya:~/NSECIT401P/Practical02$ chmod u+x sample.txt
+Shriya@Shriya:~/NSECIT401P/Practical02$ ls -l sample.txt
+-rwxr--r-- 1 Shriya Shriya 25 Dec 19 14:41 sample.txt
+Shriya@Shriya:~/NSECIT401P/Practical02$ chmod 640 sample.txt
+Shriya@Shriya:~/NSECIT401P/Practical02$ ls -l sample.txt
+-rw-r----- 1 Shriya Shriya 25 Dec 19 14:41 sample.txt
+Shriya@Shriya:~/NSECIT401P/Practical02$ whoami
+Shriya
+Shriya@Shriya:~/NSECIT401P/Practical02$ id
+uid=1000(Shriya) gid=1000(Shriya) groups=1000(Shriya),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),105(netdev)
+Shriya@Shriya:~/NSECIT401P/Practical02$ groups
+Shriya adm dialout cdrom floppy sudo audio dip video plugdev users netdev
+Shriya@Shriya:~/NSECIT401P/Practical02$ ps
+    PID TTY          TIME CMD
+    318 pts/0    00:00:00 bash
+    597 pts/0    00:00:00 ps
+Shriya@Shriya:~/NSECIT401P/Practical02$ ps -ef | head
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 14:38 ?        00:00:00 /sbin/init
+root           2       1  0 14:38 hvc0     00:00:00 /init
+root           3       2  0 14:38 hvc0     00:00:00 init-watcher
+root           7       2  0 14:38 hvc0     00:00:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root          47       1  0 14:38 ?        00:00:00 /usr/lib/systemd/systemd-journald
+systemd+      79       1  0 14:38 ?        00:00:00 /usr/lib/systemd/systemd-resolved
+root          87       1  0 14:38 ?        00:00:00 /usr/lib/systemd/systemd-udevd
+root         122       1  0 14:38 ?        00:00:00 /bin/sh /usr/lib/systemd/scripts/chronyd-starter.sh -n -F 1
+root         126       1  0 14:38 ?        00:00:00 /usr/sbin/cron -f -P
+Shriya@Shriya:~/NSECIT401P/Practical02$ top
+top - 14:42:58 up 4 min,  1 user,  load average: 0.08, 0.04, 0.00
+Tasks:  27 total,   1 running,  25 sleeping,   0 stopped,   1 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni,100.0 id,  0.0 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   7760.8 total,   7225.4 free,    511.0 used,    172.2 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   7249.7 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0   24268  15364  11596 S   0.0   0.2   0:00.54 systemd
+      2 root      20   0    3820   2524   2392 S   0.0   0.0   0:00.00 init-systemd(Ub
+      3 root      20   0    3680   2220   2120 S   0.0   0.0   0:00.00 init-watcher
+      7 root      20   0    3820   2292   2184 S   0.0   0.0   0:00.00 init
+     47 root      19  -1   42456  17672  16412 S   0.0   0.2   0:00.14 systemd-journal
+     79 systemd+  20   0   22416  14524  12032 S   0.0   0.2   0:00.06 systemd-resolve
+     87 root      20   0   34820  12108   9252 S   0.0   0.2   0:00.27 systemd-udevd
+    122 root      20   0    2888   1948   1820 S   0.0   0.0   0:00.04 chronyd-starter
+    126 root      20   0    4472   3084   2844 S   0.0   0.0   0:00.00 cron
+    132 message+  20   0    8800   5416   4736 S   0.0   0.1   0:00.04 dbus-daemon
+    155 root      20   0   44096  29752  14612 S   0.0   0.4   0:00.21 networkd-dispat
+    159 root      20   0   18436   9420   8176 S   0.0   0.1   0:00.07 systemd-logind
+    170 root      20   0 1857908  15120  12548 S   0.0   0.2   0:00.11 wsl-pro-service
+    181 syslog    20   0  220548   5640   4360 S   0.0   0.1   0:00.05 rsyslogd
+    226 _chrony   20   0   20424   7000   6204 S   0.0   0.1   0:00.03 chronyd
+    240 _chrony   20   0   12096   2440   1792 S   0.0   0.0   0:00.00 chronyd
+    261 root      20   0  123460  32644  18032 S   0.0   0.4   0:00.17 unattended-upgr
+    273 root      20   0    5492   2700   2516 S   0.0   0.0   0:00.00 agetty
+    316 root      20   0    3828   1492   1364 S   0.0   0.0   0:00.00 SessionLeader
+    317 root      20   0    3896   1560   1364 S   0.0   0.0   0:00.04 Relay(318)
+    318 Shriya    20   0    6268   5592   3928 S   0.0   0.1   0:00.11 bash
+    319 root      20   0       0      0      0 Z   0.0   0.0   0:00.00 SessionLeader
+    320 root      20   0    8644   5564   4724 S   0.0   0.1   0:00.01 login
+    365 Shriya    20   0   22352  13484  10864 S   0.0   0.2   0:00.06 systemd
+    367 Shriya    20   0   22924   4080   2076 S   0.0   0.1   0:00.00 (sd-pam)
+    393 Shriya    20   0    6136   5396   3848 S   0.0   0.1   0:00.01 bash
+    618 Shriya    20   0    8184   6076   3964 R   0.0   0.1   0:00.00 top
+
+
+
+
+
+
+
+
+
+
+
+
+Shriya@Shriya:~/NSECIT401P/Practical02$ sleep 300 &
+[1] 632
+Shriya@Shriya:~/NSECIT401P/Practical02$ PID=$!
+Shriya@Shriya:~/NSECIT401P/Practical02$ echo "Started practice process with PID: $PID"
+Started practice process with PID: 632
+Shriya@Shriya:~/NSECIT401P/Practical02$ ps -p "$PID"
+    PID TTY          TIME CMD
+    632 pts/0    00:00:00 sleep
+Shriya@Shriya:~/NSECIT401P/Practical02$ kill "$PID"
+[1]+  Terminated                 sleep 300
+Shriya@Shriya:~/NSECIT401P/Practical02$ ps -p "$PID"
+    PID TTY          TIME CMD
+Shriya@Shriya:~/NSECIT401P/Practical02$
